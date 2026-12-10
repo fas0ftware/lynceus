@@ -120,6 +120,11 @@ def create_app(token=None, trusted_hosts=None):
                     event["risk"] = advisor.port_info(int(port))["risk"]
         return jsonify(events)
 
+    @app.route("/api/report/week")
+    def api_report_week():
+        import report
+        return jsonify(report.week())
+
     @app.route("/api/devices/<mac>/history")
     def api_device_history(mac):
         mac = mac.lower()

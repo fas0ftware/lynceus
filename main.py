@@ -96,12 +96,19 @@ def build_parser():
         help=f"seconds between scans (default: {SCAN_INTERVAL})",
     )
     parser.add_argument("--once", action="store_true", help="scan one round and exit")
+    parser.add_argument("--week", action="store_true",
+                        help="print the weekly report (new devices, ports, changed habits) and exit; needs no root")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     return parser
 
 
 def main(argv=None):
     args = build_parser().parse_args(argv)
+    if args.week:
+        import report
+        create_tables()
+        print(report.text(report.week()))
+        return 0
 
     try:
         ip_range = normalize_ip_range(args.range)
