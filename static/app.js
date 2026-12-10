@@ -195,6 +195,26 @@ function renderEvents(events) {
   }
 }
 
+function renderWeek(rep) {
+  const list = $("week");
+  list.replaceChildren();
+  const label = (r) => r.name || r.ip || mask(r.mac || "");
+  const line = (cls, text, title) => { const li = el("li", cls, text); if (title) li.title = title; list.appendChild(li); };
+  if (rep.new_devices.length)
+    line("", `${rep.new_devices.length} new device(s)`, rep.new_devices.map(label).join(", "));
+  if (rep.ports_opened.length)
+    line(rep.risky_opened ? "risky" : "", `${rep.ports_opened.length} port(s) opened` +
+      (rep.risky_opened ? `, ${rep.risky_opened} risky` : ""), rep.ports_opened.map((p) => `${label(p)} ${p.detail}`).join("\n"));
+  if (rep.ports_closed.length) line("", `${rep.ports_closed.length} port(s) closed`);
+  for (const h of rep.habits) {
+    const why = [];
+    if (h.reasons.includes("more") || h.reasons.includes("less")) why.push(`${h.hours} h online (was ${h.hours_before} h)`);
+    if (h.reasons.includes("night")) why.push("online at night, first time in a month");
+    line(h.reasons.includes("night") ? "risky" : "", `${label(h)}: ${why.join(", ")}`);
+  }
+  if (!list.children.length) line("", "A quiet week: nothing new.");
+}
+
 /* ---------- summary, score, top actions ---------- */
 
 function renderSummary(summary) {
@@ -487,15 +507,17 @@ $("tab-defend").addEventListener("click", () => showTab("defend"));
 async function load() {
   if (editing) return;
   try {
-    const [devs, events, summary] = await Promise.all([
+    const [devs, events, summary, week] = await Promise.all([
       api("/api/devices"),
       api("/api/events?limit=40"),
       api("/api/summary"),
+      api("/api/report/week"),
     ]);
     devices = devs;
     renderSummary(summary);
     renderDevices();
     renderEvents(events);
+    renderWeek(week);
     openFromHash();
   } catch (e) {
     $("summary").textContent = "Could not load data: " + e.message;

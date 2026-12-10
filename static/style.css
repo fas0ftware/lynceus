@@ -100,6 +100,9 @@ aside.activity { background: var(--panel); border: 1px solid var(--line); border
 .events li::before { content: ""; position: absolute; left: -5px; top: 13px; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
 .events li.new_device::before, .events li.port_opened::before { background: var(--warn); }
 .events li.risky::before { background: var(--bad); }
+.week { list-style: none; margin: 0 0 18px; padding: 0; font-size: 13px; }
+.week li { padding: 4px 0 4px 12px; border-left: 2px solid var(--line); }
+.week li.risky { border-left-color: var(--bad); color: var(--text); }
 .events li.back_online::before { background: var(--ok); }
 .events .when { color: var(--muted); font-size: 12px; }
 footer { margin-top: 18px; }
