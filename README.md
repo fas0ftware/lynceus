@@ -131,6 +131,7 @@ Try the dashboard without scanning anything:
 
 ```bash
 python app.py --demo          # throw-away database with sample devices
+python main.py --week         # the weekly report: new devices, port changes, changed habits
 ```
 
 Real use – the scanner in one terminal, the dashboard in another:
@@ -177,7 +178,7 @@ To open the dashboard on your phone: set `LYNCEUS_HOST=0.0.0.0` and a token (`py
 
 ## Tests
 
-103 tests (plus subtests) – the advisor (every scanned port has complete advice, score, caps, acknowledged ports, its API and token protection), database and migrations, event log, online-hours history, API, security headers, DNS-rebinding and CSRF guards, token flow, CSV injection guard, port scanner on local sockets, alerts and webhooks (mocked), the scan loop with fake network data, demo data. No root, no network.
+107 tests (plus subtests) – the weekly report, the advisor (every scanned port has complete advice, score, caps, acknowledged ports, its API and token protection), database and migrations, event log, online-hours history, API, security headers, DNS-rebinding and CSRF guards, token flow, CSV injection guard, port scanner on local sockets, alerts and webhooks (mocked), the scan loop with fake network data, demo data. No root, no network.
 
 ```bash
 pip install -r requirements-dev.txt
@@ -203,6 +204,7 @@ CI runs [bandit](https://github.com/PyCQA/bandit) and [pip-audit](https://github
 
 ## Changelog
 
+- **2.7.0** – Weekly report: devices seen for the first time, ports opened (risky ones first) and closed, and devices that changed habits (online at least twice as much or half as much as the week before, with a 10-hour floor, or online at night 00–05 for the first time in a month). Built from the event log and the hours table the scanner already keeps, so it needs no root. `python main.py --week` prints it, `GET /api/report/week` returns it, and the dashboard shows a *This week* list above *Activity*.
 - **2.6.1** – Security: desktop notifications escape `&`, `<` and `>` in the text. A device on the network chooses its own name and banners, and notification servers read the body as markup, so a name like `<a href=…>` could add a link to an alert.
 - **2.6.0** – Per-device history: every scan marks the hour a device was seen (one row per device per hour, kept 30 days, removed when you forget the device). The *History* panel shows a 14-day hour grid, the usual hours and the device's events. The demo has two weeks of hours.
 
@@ -224,7 +226,7 @@ CI runs [bandit](https://github.com/PyCQA/bandit) and [pip-audit](https://github
 - [x] Use the trusted flag to mute port alerts for chosen devices (2.5; risky ports still alert)
 - [x] Detect what actually answers on a port instead of trusting the port number (2.4, with Janus)
 - [x] Per-device history chart (2.6)
-- [ ] Weekly report: new devices, ports opened, devices that changed habits
+- [x] Weekly report: new devices, ports opened, devices that changed habits (2.7)
 
 ---
 
