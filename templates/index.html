@@ -1,10 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Lynceus</title>
+  <!-- Apply the saved or system theme before first paint (no flash) -->
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
   <link rel="icon" href="{{ url_for('static', filename='lynceus.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='fonts/fonts.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -16,6 +20,7 @@
     <div class="actions">
       <a class="button" href="/api/devices.csv" download>Export CSV</a>
       <label class="muted"><input type="checkbox" id="mask"> Mask MACs</label>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode"><span class="theme-toggle__label">Dark</span></button>
     </div>
   </header>
 
