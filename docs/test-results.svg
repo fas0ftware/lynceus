@@ -1,31 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="826" height="488" viewBox="0 0 826 488">
+<svg xmlns="http://www.w3.org/2000/svg" width="939" height="1026" viewBox="0 0 939 1026">
 <rect width="100%" height="100%" rx="10" fill="#0d1117" stroke="#30363d"/>
 <rect width="100%" height="32" rx="10" fill="#161b22"/><rect y="22" width="100%" height="10" fill="#161b22"/>
 <circle cx="18" cy="16" r="6" fill="#ff5f56"/><circle cx="38" cy="16" r="6" fill="#ffbd2e"/><circle cx="58" cy="16" r="6" fill="#27c93f"/>
-<text x="413" y="21" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" text-anchor="middle">lynceus — pytest</text>
+<text x="469" y="21" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" text-anchor="middle">lynceus — pytest</text>
 <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">
 <text x="14" y="56" fill="#58a6ff">$ python -m pytest -v</text>
-<text x="14" y="74" fill="#e6edf3">============================= test session starts ==============================</text>
-<text x="14" y="92" fill="#e6edf3">platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- ./venv/bin/python</text>
-<text x="14" y="110" fill="#e6edf3">rootdir: .</text>
-<text x="14" y="128" fill="#e6edf3">collecting ... collected 103 items</text>
-<text x="14" y="146" fill="#e6edf3"></text>
-<text x="14" y="164" fill="#e6edf3"></text>
-<text x="14" y="182" fill="#3fb950">tests/test_advisor.py::KnowledgeBaseTests::test_every_scanned_port_has_complete_advice PASSED [  0%]</text>
-<text x="14" y="200" fill="#3fb950">tests/test_advisor.py::KnowledgeBaseTests::test_firewall_step_only_where_it_makes_sense PASSED [  1%]</text>
-<text x="14" y="218" fill="#3fb950">tests/test_advisor.py::KnowledgeBaseTests::test_no_turkish_left_in_the_english_ui PASSED [  2%]</text>
-<text x="14" y="236" fill="#3fb950">tests/test_advisor.py::KnowledgeBaseTests::test_placeholders_are_only_the_known_ones PASSED [  3%]</text>
-<text x="14" y="254" fill="#8b949e">... 53 more ...</text>
-<text x="14" y="272" fill="#3fb950">tests/test_history.py::PresenceTests::test_days_are_capped_and_old_hours_pruned PASSED [ 56%]</text>
-<text x="14" y="290" fill="#3fb950">tests/test_history.py::PresenceTests::test_forgetting_a_device_forgets_its_hours PASSED [ 57%]</text>
-<text x="14" y="308" fill="#3fb950">tests/test_history.py::PresenceTests::test_older_databases_get_the_table PASSED [ 58%]</text>
-<text x="14" y="326" fill="#3fb950">tests/test_history.py::PresenceTests::test_one_row_per_hour_however_often_scanned PASSED [ 59%]</text>
-<text x="14" y="344" fill="#3fb950">tests/test_history.py::HistoryApiTests::test_bad_input PASSED            [ 60%]</text>
-<text x="14" y="362" fill="#3fb950">tests/test_history.py::HistoryApiTests::test_history_endpoint PASSED     [ 61%]</text>
-<text x="14" y="380" fill="#8b949e">... 36 more ...</text>
-<text x="14" y="398" fill="#3fb950">tests/test_v2.py::TokenTests::test_wrong_token_link_sets_no_cookie PASSED [ 97%]</text>
-<text x="14" y="416" fill="#3fb950">tests/test_v2.py::ServeTests::test_lan_mode_requires_long_token PASSED   [ 98%]</text>
-<text x="14" y="434" fill="#3fb950">tests/test_v2.py::SettingsNameTests::test_new_names_win_and_old_netmon_names_still_work PASSED [ 99%]</text>
-<text x="14" y="452" fill="#3fb950">tests/test_v2.py::DemoTests::test_demo_seed PASSED                       [100%]</text>
-<text x="14" y="470" fill="#3fb950">=================== 103 passed, 41 subtests passed in 0.90s ====================</text>
+<text x="14" y="74" fill="#e6edf3">tests/test_advisor.py::KnowledgeBaseTests::test_every_scanned_port_has_complete_advice</text>
+<text x="14" y="92" fill="#3fb950">tests/test_advisor.py::KnowledgeBaseTests::test_every_scanned_port_has_complete_advice PASSED [  0%]</text>
+<text x="14" y="110" fill="#3fb950">tests/test_advisor.py::KnowledgeBaseTests::test_firewall_step_only_where_it_makes_sense PASSED [  1%]</text>
+<text x="14" y="128" fill="#3fb950">tests/test_advisor.py::KnowledgeBaseTests::test_no_turkish_left_in_the_english_ui PASSED [  2%]</text>
+<text x="14" y="146" fill="#3fb950">tests/test_advisor.py::KnowledgeBaseTests::test_placeholders_are_only_the_known_ones PASSED [  3%]</text>
+<text x="14" y="164" fill="#3fb950">tests/test_advisor.py::KnowledgeBaseTests::test_risky_ports_follow_the_risk_levels PASSED [  4%]</text>
+<text x="14" y="182" fill="#3fb950">tests/test_advisor.py::KnowledgeBaseTests::test_unknown_port_gets_generic_advice_with_firewall_step PASSED [  5%]</text>
+<text x="14" y="200" fill="#3fb950">tests/test_advisor.py::ScoreTests::test_accepted_ports_do_not_count PASSED [  6%]</text>
+<text x="14" y="218" fill="#3fb950">tests/test_advisor.py::ScoreTests::test_clean_network_scores_high PASSED [  7%]</text>
+<text x="14" y="236" fill="#3fb950">tests/test_advisor.py::ScoreTests::test_one_open_risky_port_caps_the_score PASSED [  8%]</text>
+<text x="14" y="254" fill="#3fb950">tests/test_advisor.py::ScoreTests::test_penalties_and_actions_sorted_by_risk PASSED [  9%]</text>
+<text x="14" y="272" fill="#3fb950">tests/test_advisor.py::ScoreTests::test_score_keeps_moving_on_a_bad_network PASSED [ 10%]</text>
+<text x="14" y="290" fill="#3fb950">tests/test_advisor.py::ScoreTests::test_top_three_only PASSED            [ 11%]</text>
+<text x="14" y="308" fill="#3fb950">tests/test_advisor.py::ScoreTests::test_untrusted_devices_cost_points_up_to_a_cap PASSED [ 12%]</text>
+<text x="14" y="326" fill="#3fb950">tests/test_advisor.py::AcceptedPortStorageTests::test_accept_only_open_ports_and_undo PASSED [ 13%]</text>
+<text x="14" y="344" fill="#3fb950">tests/test_advisor.py::AcceptedPortStorageTests::test_create_tables_upgrades_a_2_0_database PASSED [ 14%]</text>
+<text x="14" y="362" fill="#3fb950">tests/test_advisor.py::AcceptedPortStorageTests::test_forgetting_a_device_forgets_its_acknowledgements PASSED [ 14%]</text>
+<text x="14" y="380" fill="#3fb950">tests/test_advisor.py::AdvisorApiTests::test_accept_roundtrip_changes_the_score PASSED [ 15%]</text>
+<text x="14" y="398" fill="#3fb950">tests/test_advisor.py::AdvisorApiTests::test_accept_validation PASSED    [ 16%]</text>
+<text x="14" y="416" fill="#3fb950">tests/test_advisor.py::AdvisorApiTests::test_advice_and_guide PASSED     [ 17%]</text>
+<text x="14" y="434" fill="#3fb950">tests/test_advisor.py::AdvisorApiTests::test_devices_carry_risk_and_acknowledgement PASSED [ 18%]</text>
+<text x="14" y="452" fill="#3fb950">tests/test_advisor.py::AdvisorApiTests::test_new_endpoints_need_the_token PASSED [ 19%]</text>
+<text x="14" y="470" fill="#8b949e">   … 61 more lines …</text>
+<text x="14" y="488" fill="#3fb950">tests/test_portscan.py::PortScanTests::test_service_name_lookup_and_fallback PASSED [ 74%]</text>
+<text x="14" y="506" fill="#3fb950">tests/test_report.py::WeeklyReportTests::test_api_and_cli PASSED         [ 75%]</text>
+<text x="14" y="524" fill="#3fb950">tests/test_report.py::WeeklyReportTests::test_quiet_week PASSED          [ 76%]</text>
+<text x="14" y="542" fill="#3fb950">tests/test_report.py::WeeklyReportTests::test_week PASSED                [ 77%]</text>
+<text x="14" y="560" fill="#3fb950">tests/test_scanner.py::ScanTests::test_scan_merges_multiple_passes PASSED [ 78%]</text>
+<text x="14" y="578" fill="#3fb950">tests/test_scanner.py::FindVendorTests::test_handles_errors PASSED       [ 79%]</text>
+<text x="14" y="596" fill="#3fb950">tests/test_scanner.py::FindVendorTests::test_random_mac_is_labelled_private PASSED [ 80%]</text>
+<text x="14" y="614" fill="#3fb950">tests/test_scanner.py::RandomizedMacTests::test_locally_administered_bit PASSED [ 81%]</text>
+<text x="14" y="632" fill="#3fb950">tests/test_v2.py::EventLogTests::test_back_online_after_timeout PASSED   [ 82%]</text>
+<text x="14" y="650" fill="#3fb950">tests/test_v2.py::EventLogTests::test_delete_device_removes_ports_and_logs PASSED [ 83%]</text>
+<text x="14" y="668" fill="#3fb950">tests/test_v2.py::EventLogTests::test_events_filter_by_mac_and_carry_names PASSED [ 84%]</text>
+<text x="14" y="686" fill="#3fb950">tests/test_v2.py::EventLogTests::test_new_device_and_ip_change_events PASSED [ 85%]</text>
+<text x="14" y="704" fill="#3fb950">tests/test_v2.py::EventLogTests::test_port_events_skip_the_baseline PASSED [ 85%]</text>
+<text x="14" y="722" fill="#3fb950">tests/test_v2.py::EventLogTests::test_prune_keeps_newest PASSED          [ 86%]</text>
+<text x="14" y="740" fill="#3fb950">tests/test_v2.py::ApiV2Tests::test_cross_origin_writes_are_refused PASSED [ 87%]</text>
+<text x="14" y="758" fill="#3fb950">tests/test_v2.py::ApiV2Tests::test_csv_export_and_formula_injection_guard PASSED [ 88%]</text>
+<text x="14" y="776" fill="#3fb950">tests/test_v2.py::ApiV2Tests::test_delete_endpoint PASSED                [ 89%]</text>
+<text x="14" y="794" fill="#3fb950">tests/test_v2.py::ApiV2Tests::test_dns_rebinding_host_is_rejected PASSED [ 90%]</text>
+<text x="14" y="812" fill="#3fb950">tests/test_v2.py::ApiV2Tests::test_events_endpoint PASSED                [ 91%]</text>
+<text x="14" y="830" fill="#3fb950">tests/test_v2.py::ApiV2Tests::test_health PASSED                         [ 92%]</text>
+<text x="14" y="848" fill="#3fb950">tests/test_v2.py::ApiV2Tests::test_oversized_body_is_rejected PASSED     [ 93%]</text>
+<text x="14" y="866" fill="#3fb950">tests/test_v2.py::ApiV2Tests::test_security_headers PASSED               [ 94%]</text>
+<text x="14" y="884" fill="#3fb950">tests/test_v2.py::TokenTests::test_api_requires_token PASSED             [ 95%]</text>
+<text x="14" y="902" fill="#3fb950">tests/test_v2.py::TokenTests::test_token_link_sets_httponly_cookie_and_hides_token PASSED [ 96%]</text>
+<text x="14" y="920" fill="#3fb950">tests/test_v2.py::TokenTests::test_wrong_token_link_sets_no_cookie PASSED [ 97%]</text>
+<text x="14" y="938" fill="#3fb950">tests/test_v2.py::ServeTests::test_lan_mode_requires_long_token PASSED   [ 98%]</text>
+<text x="14" y="956" fill="#3fb950">tests/test_v2.py::SettingsNameTests::test_new_names_win_and_old_netmon_names_still_work PASSED [ 99%]</text>
+<text x="14" y="974" fill="#3fb950">tests/test_v2.py::DemoTests::test_demo_seed PASSED                       [100%]</text>
+<text x="14" y="992" fill="#e6edf3"></text>
+<text x="14" y="1010" fill="#3fb950">=================== 107 passed, 41 subtests passed in 1.10s ====================</text>
 </g></svg>
